@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "Bundler",
+    "resolvePackageJsonExports": false,
     "target": "ESNext",
     "lib": ["ESNext", "DOM"],
     "jsx": "preserve",

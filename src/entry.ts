@@ -22,7 +22,7 @@ import { TvSidebar } from '@todovue/tv-sidebar'
 import { TvThemeButton } from '@todovue/tv-theme-button'
 import { TvToc } from '@todovue/tv-toc'
 
-const components = [
+const components = {
   TvAlert,
   TvArticle,
   TvBreadcrumbs,
@@ -43,14 +43,12 @@ const components = [
   TvSidebar,
   TvThemeButton,
   TvToc
-]
+}
 
 const install = (app: App) => {
-  components.forEach(component => {
-    if (component.name) {
-      app.component(component.name, component)
-    }
-  })
+  for (const [name, component] of Object.entries(components)) {
+    app.component(name, component)
+  }
 }
 
 export {
