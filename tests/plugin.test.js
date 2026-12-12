@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createApp } from 'vue';
 import * as ui from '@todovue/tv-ui';
@@ -9,7 +10,8 @@ test('the plugin registers all public components by export name', () => {
   const app = createApp({});
   app.use(ui.default);
   const names = Object.keys(ui).filter((name) => name.startsWith('Tv') && name !== 'TvUi');
-  assert.equal(names.length, 20);
+  const registry = JSON.parse(readFileSync(new URL('../components.json', import.meta.url)));
+  assert.deepEqual(names.sort(), registry.map(({ name }) => name).sort());
   for (const name of names) {
     assert.ok(ui[name], name);
     assert.equal(app.component(name), ui[name], name);

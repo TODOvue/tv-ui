@@ -1,7 +1,8 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { components } from '../utils/helpers';
+import { components } from '../registry';
+import { version as uiVersion } from '../../package.json';
 
 import GitHubIcon from '../assets/icons/github-white.svg';
 import TODOvueIcon from '../assets/icons/TODOvue.svg';
@@ -22,7 +23,7 @@ const menus = [
 ]
 
 const configFooter = {
-  version: 'v1.0.0',
+  version: 'v' + uiVersion,
   brand: {
     logo: logoUi,
     url: '/'
@@ -76,16 +77,11 @@ const navigateTo = (link, isExternal = false) => {
 };
 
 const searchQuery = (query) => {
-  if (typeof query === 'string') {
-    const { link } = components.find(c => c.title.toLowerCase().includes(query.toLowerCase()));
-    if (link) {
-      navigateTo(link);
-      return;
-    }
-    return;
-  }
-  const { link } = query;
-  navigateTo(link);
+  const term = typeof query === 'string' ? query.trim().toLowerCase() : '';
+  const match = term
+    ? components.find(({ title }) => title.toLowerCase().includes(term))
+    : query;
+  if (match?.link) navigateTo(match.link);
 };
 </script>
 
@@ -104,13 +100,13 @@ const searchQuery = (query) => {
         />
         <main class="container-cards">
           <template
-            v-for="{ link, image, title, description, id, source } in components"
+            v-for="{ link, image, title, description, id, source, version } in components"
             :key="id"
           >
             <tv-card
               :config-card="{
                 title,
-                description,
+                description: 'v' + version + ' · ' + description,
                 alt: `image-${title}`,
                 image,
                 primaryButtonText: 'View Demo',

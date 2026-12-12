@@ -48,6 +48,8 @@ jobs:
 
       - name: Validate library and demo
         run: |
+          pnpm run components:validate
+          pnpm run test:components
           pnpm run build
           pnpm run test:plugin
           pnpm run build:demo

@@ -1,62 +1,37 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const manifest = 'scripts/generated-docs.json';
+const hash = (data) => createHash('sha256').update(data.replaceAll('\r\n', '\n')).digest('hex');
 
-const NODE_MODULES_PACKAGES_DIR = path.resolve(__dirname, '../node_modules/@todovue');
-const TARGET_DIR = path.resolve(__dirname, '../public/demos');
+export function documentation(root, catalog, outputs) {
+  const previous = path.join(root, manifest);
+  const tracked = fs.existsSync(previous) ? JSON.parse(fs.readFileSync(previous)) : {};
+  const current = {};
+  const stale = [];
 
-const getComponentPaths = () => {
-  const components = [];
-
-  if (fs.existsSync(NODE_MODULES_PACKAGES_DIR)) {
-    const files = fs.readdirSync(NODE_MODULES_PACKAGES_DIR);
-    files.forEach(file => {
-      const fullPath = path.join(NODE_MODULES_PACKAGES_DIR, file);
-
-      if (fs.statSync(fullPath).isDirectory()) {
-        components.push({ name: file, path: fullPath });
-      }
-    });
-  } else {
-    console.error(`Could not find @todovue packages in: ${NODE_MODULES_PACKAGES_DIR}`);
-    process.exit(1);
-  }
-
-  return components;
-};
-
-const copyAssets = () => {
-  const components = getComponentPaths();
-
-  if (!fs.existsSync(TARGET_DIR)) {
-    fs.mkdirSync(TARGET_DIR, { recursive: true });
-  }
-
-  if (components.length === 0) {
-    console.warn('No components found to copy assets from.');
-  }
-
-  components.forEach(({ name, path: srcDir }) => {
-    const destDir = path.join(TARGET_DIR, name);
-
-    if (!fs.existsSync(destDir)) {
-      fs.mkdirSync(destDir, { recursive: true });
+  for (const { packageName, demo } of catalog) {
+    if (!demo) continue;
+    const folder = packageName.split('/')[1];
+    for (const file of ['README.md', 'CHANGELOG.md']) {
+      const source = path.join(root, 'node_modules', packageName, file);
+      if (!fs.existsSync(source)) throw new Error(`Missing ${packageName}/${file}`);
+      const target = `public/demos/${folder}/${file}`;
+      const data = fs.readFileSync(source, 'utf8').replaceAll('\r\n', '\n');
+      outputs.set(target, data);
+      current[target] = hash(data);
     }
+  }
 
-    const filesToCopy = ['README.md', 'CHANGELOG.md'];
-
-    filesToCopy.forEach(file => {
-      const srcFile = path.join(srcDir, file);
-      const destFile = path.join(destDir, file);
-
-      if (fs.existsSync(srcFile)) {
-        fs.copyFileSync(srcFile, destFile);
-      }
-    });
-  });
-};
-
-copyAssets();
+  for (const [file, digest] of Object.entries(tracked)) {
+    if (Object.hasOwn(current, file)) continue;
+    if (!/^public\/demos\/tv-[a-z0-9-]+\/(README|CHANGELOG)\.md$/.test(file)) {
+      throw new Error(`Invalid documentation path: ${file}`);
+    }
+    const target = path.join(root, file);
+    if (fs.existsSync(target) && hash(fs.readFileSync(target, 'utf8')) === digest) stale.push(file);
+  }
+  outputs.set(manifest, JSON.stringify(current, null, 2) + '\n');
+  return stale;
+}
