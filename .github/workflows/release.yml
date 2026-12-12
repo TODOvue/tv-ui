@@ -15,7 +15,7 @@ concurrency:
 
 env:
   # Keep npm, tags and GitHub releases paused until the first release is approved.
-  RELEASE_ENABLED: 'false'
+  RELEASE_ENABLED: 'true'
 
 jobs:
   release:
