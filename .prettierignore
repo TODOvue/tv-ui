@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-demo/
+public/
+coverage/
+*.local/
+*.md
+*.yaml
+*.yml
+scripts/generated-docs.json
