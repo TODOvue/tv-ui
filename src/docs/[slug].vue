@@ -1,38 +1,55 @@
 <script setup>
-import { ref, watch, shallowRef } from 'vue';
+import { ref, shallowRef, watch } from 'vue';
 import { componentRegistry } from '../registry';
 
-const props = defineProps(['slug']);
-const CurrentDemo = shallowRef(null);
-const loading = ref(true);
-const error = ref(false);
+const props = defineProps({ slug: { type: String, required: true } });
+const currentDemo = shallowRef(null);
+const status = ref('loading');
 
-const loadDemo = async (slug) => {
-  loading.value = true;
-  error.value = false;
-
-  const loader = componentRegistry[slug];
-
-  if (loader) {
-    try {
-      const module = await loader();
-      CurrentDemo.value = module.default;
-    } catch (err) {
-      error.value = true;
+watch(
+  () => props.slug,
+  async (slug, _, onCleanup) => {
+    currentDemo.value = null;
+    if (!Object.hasOwn(componentRegistry, slug)) {
+      status.value = 'missing';
+      return;
     }
-  } else {
-    error.value = true;
-  }
-  loading.value = false;
-};
 
-watch(() => props.slug, (newSlug) => loadDemo(newSlug), { immediate: true });
+    let active = true;
+    onCleanup(() => {
+      active = false;
+    });
+    status.value = 'loading';
+    try {
+      const demo = await componentRegistry[slug]();
+      if (!active) return;
+      currentDemo.value = demo.default;
+      status.value = demo.default ? 'ready' : 'failed';
+    } catch {
+      if (active) status.value = 'failed';
+    }
+  },
+  { immediate: true }
+);
+
+// A fresh document also refreshes the chunk URLs after a deployment.
+function retry() {
+  window.location.reload();
+}
 </script>
 
 <template>
   <div class="demo-container">
-    <div v-if="loading">Loading {{ slug }} demo...</div>
-    <div v-else-if="error">The demo for component "{{ slug }}" does not exist.</div>
-    <component :is="CurrentDemo" v-else />
+    <div v-if="status === 'loading'" role="status">Loading {{ slug }} demo...</div>
+    <div v-else-if="status === 'missing'" role="alert">
+      The demo for component "{{ slug }}" does not exist.
+      <RouterLink to="/">Back to components</RouterLink>
+    </div>
+    <div v-else-if="status === 'failed'" role="alert">
+      Could not load the {{ slug }} demo.
+      <button type="button" @click="retry">Try again</button>
+      <RouterLink to="/">Back to components</RouterLink>
+    </div>
+    <component :is="currentDemo" v-else />
   </div>
 </template>

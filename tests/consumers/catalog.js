@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict';
+import { openPage, origin } from './browser.js';
+
+async function navigate(page, slug) {
+  await page.evaluate((slug) => {
+    history.pushState({}, '', '/' + slug);
+    window.dispatchEvent(new window.PopStateEvent('popstate'));
+  }, slug);
+}
+
+async function expectDemo(page, name) {
+  await page.locator('.tv-demo-footer-brand-text').filter({ hasText: name }).first().waitFor();
+}
+
+export async function catalogTest(browser, root, catalog) {
+  const { page, check } = await openPage(browser, root);
+  await page.goto(origin);
+  await page.locator('.container-cards .tv-card').first().waitFor();
+  assert.equal(await page.locator('.container-cards .tv-card').count(), catalog.length);
+  await page.locator('.tv-search-icon').first().click();
+  const input = page.locator('.tv-search-input');
+  await input.fill('absent-example');
+  await page.locator('.tv-search-no-results').waitFor();
+  await input.press('Enter');
+  assert.equal(new URL(page.url()).pathname, '/');
+  await page.keyboard.press('Control+k');
+  await input.fill('TvButton');
+  await page.locator('.tv-search-results-title').filter({ hasText: 'TvButton' }).first().click();
+  await page.waitForURL('**/button');
+  await expectDemo(page, 'TvButton');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expectDemo(page, 'TvButton');
+  await navigate(page, 'constructor');
+  await page.getByRole('alert').filter({ hasText: 'does not exist' }).waitFor();
+  await page.getByRole('link', { name: 'Back to components' }).click();
+  await page.locator('.container-cards .tv-card').first().waitFor();
+  assert.ok(await page.locator('.tv-search-icon').first().isVisible());
+
+  for (const { name, slug } of catalog) {
+    await navigate(page, slug);
+    await expectDemo(page, name);
+  }
+  check();
+  await page.close();
+
+  // Stall a real import until the next route is fully visible.
+  let resume;
+  const release = new Promise((resolve) => {
+    resume = resolve;
+  });
+  let delayed = false;
+  const race = await openPage(browser, root, async (route, file) => {
+    if (delayed || !file.includes('/Demo-')) return false;
+    delayed = true;
+    await release;
+    return false;
+  });
+  await race.page.goto(origin);
+  const request = race.page.waitForRequest((item) => item.url().includes('/Demo-'));
+  await navigate(race.page, 'button');
+  const pending = await request;
+  await navigate(race.page, 'card');
+  try {
+    await expectDemo(race.page, 'TvCard');
+  } finally {
+    resume();
+  }
+  await (await pending.response()).finished();
+  await race.page.evaluate(() => new Promise((resolve) => window.requestAnimationFrame(resolve)));
+  await expectDemo(race.page, 'TvCard');
+  race.check();
+  await race.page.close();
+
+  let failed = false;
+  const retry = await openPage(browser, root, async (route, file) => {
+    if (failed || !file.includes('/Demo-')) return false;
+    failed = true;
+    await route.abort();
+    return true;
+  });
+  await retry.page.goto(origin + '/button');
+  await retry.page.getByRole('alert').filter({ hasText: 'Could not load' }).waitFor();
+  await retry.page.getByRole('button', { name: 'Try again' }).click();
+  await expectDemo(retry.page, 'TvButton');
+  retry.check();
+  await retry.page.close();
+  console.log('Catalog OK:', catalog.length, 'demos, search, mobile, reload, race and retry');
+}

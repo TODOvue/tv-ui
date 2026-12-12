@@ -27,6 +27,21 @@ test('Node require exposes the same components as import', () => {
   assert.equal(cjs.default, ui.default);
 });
 
+test('useAlert creates, removes and clears alerts through the public API', () => {
+  const alerts = ui.useAlert();
+  try {
+    const id = alerts.api().success('Saved', { duration: 0 });
+    assert.equal(alerts.alerts.value[0].message, 'Saved');
+    assert.equal(alerts.alerts.value[0].type, 'success');
+    alerts.removeAlert(id);
+    assert.equal(alerts.alerts.value.length, 0);
+    alerts.addAlert({ message: 'Other', duration: 0 });
+  } finally {
+    alerts.clearAll();
+  }
+  assert.equal(alerts.alerts.value.length, 0);
+});
+
 function configure(options) {
   const entries = [];
   const imports = [];
@@ -76,5 +91,6 @@ test('the complete stylesheet leaves the host document alone', () => {
   const css = readFileSync(new URL('../dist/tv-ui.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /(?:^|[},\n])(?:body|html|\*|:root|h[1-6]|\.dark-mode|\.light-mode)\s*[{,]/);
   assert.doesNotMatch(css, /fonts\.googleapis\.com/);
+  assert.doesNotMatch(css, /:deep\(/);
   assert.match(css, /\.tv-btn\{/);
 });

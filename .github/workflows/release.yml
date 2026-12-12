@@ -46,13 +46,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Validate library and demo
-        run: |
-          pnpm run components:validate
-          pnpm run test:components
-          pnpm run build
-          pnpm run test:plugin
-          pnpm run build:demo
+      - name: Validate library, catalog and isolated consumers
+        run: pnpm run verify
+        timeout-minutes: 20
+        env:
+          TV_UI_BROWSER_CHANNEL: chrome
 
       - name: Determine version bump
         id: version_type

@@ -19,7 +19,11 @@ function stylesheet(item, meta) {
     const selectors = [];
     for (const selector of rule.selectors) {
       if (/^(\*|body|html|h[1-6]|\.(light|dark)-mode body)$/.test(selector)) continue;
-      if (item.name === 'TvPagination' && [':root', '.light-mode'].includes(selector)) {
+      if (item.name === 'TvMenu' && selector === ':deep(.tv-search)') {
+        selectors.push('.tv-menu-container .tv-search');
+      } else if (item.name === 'TvModal' && selector.includes(':deep(button)')) {
+        selectors.push(selector.replace(':deep(button)', 'button'));
+      } else if (item.name === 'TvPagination' && [':root', '.light-mode'].includes(selector)) {
         selectors.push(selector === ':root' ? '.tv-pagination' : '.light-mode .tv-pagination');
       } else if (item.name === 'TvDemo' && !selector.includes('.tv-')) {
         if (/^\.(dark|light)-mode$/.test(selector)) selectors.push('.tv-demo-body' + selector);

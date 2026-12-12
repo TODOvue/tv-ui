@@ -15,7 +15,7 @@ async function lookup(name) {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return await response.json();
   } catch (error) {
-    throw new Error(`${name}: ${error.cause?.message ?? error.message}`);
+    throw new Error(`${name}: ${error.cause?.message ?? error.message}`, { cause: error });
   }
 }
 
