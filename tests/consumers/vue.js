@@ -56,7 +56,16 @@ export async function vueTest(browser, catalog) {
       app.mount('#app');`
     );
     const outDir = 'dist-' + mode;
-    const { output } = await build({ configFile: false, logLevel: 'error', build: { outDir } });
+    const { output } = await build({
+      configFile: false,
+      logLevel: 'error',
+      define: {
+        __VUE_OPTIONS_API__: 'true',
+        __VUE_PROD_DEVTOOLS__: 'false',
+        __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
+      },
+      build: { outDir },
+    });
     sizes[mode] = output
       .filter((file) => file.fileName.endsWith('.css'))
       .reduce((size, file) => size + Buffer.byteLength(file.source), 0);
