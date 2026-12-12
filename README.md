@@ -2,9 +2,7 @@
 </p>
 
 # TODOvue UI (TvUi)
-An **umbrella** package for Vue 3 that installs and re-exports the official `@todovue/*` components.
-
-> Important: **this is NOT a monorepo**. `@todovue/tv-ui` is a library that declares dependencies on each `@todovue/tv-*` component (by the version published on npm), and re-exports them for unified consumption.
+Install the TODOvue components together, register them globally or import only the ones you use. Each component keeps its own repository, npm package and release history.
 
 [![npm](https://img.shields.io/npm/v/@todovue/tv-ui.svg)](https://www.npmjs.com/package/@todovue/tv-ui)
 [![npm downloads](https://img.shields.io/npm/dm/@todovue/tv-ui.svg)](https://www.npmjs.com/package/@todovue/tv-ui)
@@ -28,6 +26,8 @@ An **umbrella** package for Vue 3 that installs and re-exports the official `@to
 - [Registration options](#registration-options)
 - [SSR notes](#ssr-notes)
 - [Development](#development)
+- [Managing components](#managing-components)
+- [Testing and distribution](#testing-and-distribution)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -166,17 +166,86 @@ Currently `@todovue/tv-ui` re-exports:
 - In Nuxt, the `@todovue/tv-ui/nuxt` module takes care of registering global CSS for you.
 
 ## Development
-Available scripts:
-- `dev`: copies `README.md`/`CHANGELOG.md` from `node_modules/@todovue/*` into `public/demos/*` and starts Vite.
-- `build`: library build (ESM + CJS) + types.
-- `build:demo`: builds the demo (target `demo`) and copies `README.md`/`CHANGELOG.md` to `public/`.
 
-Commands:
+Use Node.js 24 and the pnpm version pinned in `package.json` for repository work. The distributed library supports Node.js 20.19 or later.
+
 ```bash
-npm run dev
-npm run build
-npm run build:demo
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
 ```
+
+Open the local URL printed by Vite. Try `/alert` or `/button` to open a demo directly. Use **Ctrl+K** or **Cmd+K** to search, then use the arrow keys and Enter to choose a result. Each demo provides variants, generated code, documentation and a changelog through TV-Demo.
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Synchronize generated files and documentation, then start the Vite development server. |
+| `pnpm build` | Synchronize the library, check types and produce JS, declarations, component styles and Nuxt metadata in `dist/`. |
+| `pnpm build:demo` | Build the standalone catalog, static demo routes and documentation in `dist-demo/`. |
+| `pnpm components:sync` | Refresh all generated entries from the registry and installed packages. |
+| `pnpm components:validate` | Check identifiers, exports, versions, documentation and generated files without changing them. |
+
+### Troubleshooting development
+
+If a demo fails after an update, stop Vite, run `pnpm install --frozen-lockfile` and `pnpm components:validate`, then restart with `pnpm dev --force` to refresh Vite's dependency cache. Inspect the browser console for the original import error. Vite prebundles the nested Markdown renderer used by TV-Demo even when the first page is a lazy demo.
+
+By default all demos use published packages. To work on a sibling checkout of `../tv-demo`, install its dependencies and set `VITE_USE_LOCAL_TV_DEMO=true` in the shell before starting Vite. In PowerShell:
+
+```powershell
+$env:VITE_USE_LOCAL_TV_DEMO = 'true'
+pnpm dev
+Remove-Item Env:VITE_USE_LOCAL_TV_DEMO
+```
+
+The override is development-only. Production builds always use the installed package.
+
+## Managing components
+
+Use `components.json` to edit the public name, package, slug, category, description, image, repository, CSS, demo and composable metadata. Keep existing slugs stable. The URL `/progressbar`, for example, maps to `@todovue/tv-progress-bar` and the library import `@todovue/tv-ui/progress-bar`.
+
+### Check and update
+
+```bash
+pnpm components:check
+pnpm components:check tv-button
+pnpm components:update tv-button
+pnpm components:update --all
+```
+
+The check commands query npm and report installed, compatible and latest versions. Use either a short name or a scoped name such as `@todovue/tv-button`. Updates select a compatible stable version, pin it exactly, refresh generated files and validate them. Review major upgrades separately. When changing a major version manually, install the reviewed version with `pnpm add --save-exact @todovue/tv-button@<version>` after replacing the placeholder, then run sync and verification.
+
+### Add a published component
+
+For example, after publishing a package named `@todovue/tv-input`, replace the example image URL with the actual preview URL:
+
+```bash
+pnpm components:add tv-input --image https://example.com/input.png --category Actions
+pnpm components:validate
+pnpm verify
+```
+
+The image is required. Optional flags are `--category`, `--name`, `--slug` and `--description`. The component must have a named Vue export. The command detects `./style.css` and `./demo`. A package with a demo must include `README.md` and `CHANGELOG.md`. For a new composable, add its export name to the registry and its declaration to `scripts/types/`.
+
+After editing metadata manually, run `pnpm components:sync` followed by `pnpm components:validate`. The generator maintains `src/entry.ts`, `src/generated-catalog.js`, `src/_component-styles.scss`, the package export map, `scripts/generated-docs.json` and `public/demos/`. Edit the registry or the upstream package instead of editing generated files.
+
+## Testing and distribution
+
+| Command | Scope |
+| --- | --- |
+| `pnpm format` | Format source files, tests and configuration with Prettier. |
+| `pnpm format:check` | Check formatting without writing changes. |
+| `pnpm lint` | ESLint for JavaScript, TypeScript and Vue files. |
+| `pnpm typecheck` | Check the library TypeScript sources without emitting files. |
+| `pnpm test:components` | Registry, routes, simulated additions, updates and documentation cleanup. |
+| `pnpm test:plugin` | Global registration, composables, direct imports, styles, Nuxt hooks and strict TypeScript consumer checks. Run `pnpm build` first. |
+| `pnpm test:release` | Version markers and duplicate-release protection using simulated inputs. |
+| `pnpm test` | Lint, validate the registry, run release and component tests, build the library and test its public API. |
+| `pnpm test:consumers` | Test the packed library in temporary Vue and Nuxt apps and run browser checks. Requires fresh `dist/` and `dist-demo/` builds. |
+| `pnpm verify` | Run the complete test suite, build both targets and validate the consumers without publishing. |
+
+Consumer tests need registry access or a populated cache. By default they install Playwright Chromium. Set `TV_UI_BROWSER_CHANNEL=chrome` to use an existing Chrome installation. The browser checks cover the development server, the static catalog, search, mobile navigation, clipboard actions, loading errors, SSR and hydration.
+
+Development happens on `develop`. Pull requests to `main` use `(patch)`, `(minor)` or `(major)` in the title. The release workflow validates a candidate before any publication. The `RELEASE_ENABLED` flag controls npm, tags and GitHub Releases. Netlify builds `main` independently with `pnpm build:demo` and serves `dist-demo/`.
 
 ## Contributing
 PRs and issues are welcome. See:

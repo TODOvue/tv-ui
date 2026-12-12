@@ -4,7 +4,14 @@ import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import semver from 'semver';
-import { installed, packagePattern, readJSON, sync, validateCatalog } from './registry.js';
+import {
+  formatSource,
+  installed,
+  packagePattern,
+  readJSON,
+  sync,
+  validateCatalog,
+} from './registry.js';
 
 async function lookup(name) {
   try {
@@ -37,8 +44,9 @@ function install(root, packages) {
 export function candidates(metadata, current) {
   const latest = semver.valid(metadata['dist-tags']?.latest);
   if (!latest) throw new Error('Missing latest version');
-  const compatible = Object.keys(metadata.versions).filter((version) =>
-    semver.valid(version) && !metadata.versions[version].deprecated && semver.lte(version, latest)
+  const compatible = Object.keys(metadata.versions).filter(
+    (version) =>
+      semver.valid(version) && !metadata.versions[version].deprecated && semver.lte(version, latest)
   );
   const target = semver.maxSatisfying(compatible, '^' + current);
   return { latest, target: target && semver.gt(target, current) ? target : current };
@@ -55,6 +63,7 @@ export async function run(root, [command, ...args], services = {}) {
       slug: { type: 'string' },
       name: { type: 'string' },
       description: { type: 'string' },
+      category: { type: 'string' },
     },
   });
   if (command === 'sync' || command === 'validate') {
@@ -68,8 +77,12 @@ export async function run(root, [command, ...args], services = {}) {
   const input = positionals[0];
   const key = input?.startsWith('@') ? input : '@todovue/' + input;
   const bulk = values.all || (command === 'check' && !input);
-  if (!['check', 'add', 'update'].includes(command) || positionals.length > 1 ||
-      (bulk && (input || command === 'add')) || (!bulk && !packagePattern.test(key))) {
+  if (
+    !['check', 'add', 'update'].includes(command) ||
+    positionals.length > 1 ||
+    (bulk && (input || command === 'add')) ||
+    (!bulk && !packagePattern.test(key))
+  ) {
     throw new Error('Expected check [tv-name], add tv-name --image URL, or update tv-name|--all');
   }
 
@@ -86,11 +99,17 @@ export async function run(root, [command, ...args], services = {}) {
     if (!version || !release || release.deprecated) throw new Error(`Invalid release: ${key}`);
     const folder = key.split('/')[1];
     const item = {
-      name: values.name ?? folder.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join(''),
+      name:
+        values.name ??
+        folder
+          .split('-')
+          .map((part) => part[0].toUpperCase() + part.slice(1))
+          .join(''),
       packageName: key,
       slug: values.slug ?? folder.slice(3).replaceAll('-', ''),
       description: values.description ?? release.description ?? metadata.description ?? folder,
       image: values.image,
+      category: values.category?.trim() || 'Other',
       source: 'https://github.com/TODOvue/' + folder,
       styles: false,
       demo: true,
@@ -100,11 +119,13 @@ export async function run(root, [command, ...args], services = {}) {
     packages.push(key + '@' + version);
   } else {
     if (!list.length) throw new Error(`Not registered: ${key}`);
-    const rows = await Promise.all(list.map(async ({ packageName }) => {
-      const current = installed(root, packageName).version;
-      const { target, latest } = candidates(await get(packageName), current);
-      return { packageName, current, target, latest };
-    }));
+    const rows = await Promise.all(
+      list.map(async ({ packageName }) => {
+        const current = installed(root, packageName).version;
+        const { target, latest } = candidates(await get(packageName), current);
+        return { packageName, current, target, latest };
+      })
+    );
     console.table(rows);
     if (command === 'check') return rows;
     for (const { packageName, current, target } of rows) {
@@ -120,7 +141,7 @@ export async function run(root, [command, ...args], services = {}) {
     item.styles = Boolean(meta.exports?.['./style.css']);
     item.demo = Boolean(meta.exports?.['./demo']);
     item.description = values.description ?? meta.description ?? item.description;
-    fs.writeFileSync(registry, JSON.stringify(catalog, null, 2) + '\n');
+    fs.writeFileSync(registry, await formatSource(registry, JSON.stringify(catalog)));
   }
   await sync(root);
   await sync(root, { check: true });

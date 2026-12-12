@@ -1,0 +1,437 @@
+.catalog {
+  --line: #2a394c;
+  --muted: #adbed2;
+  --accent: #60e0b0;
+  --surface: #152133;
+  --preview: 152px;
+  min-height: 100vh;
+  color: #f1f6ff;
+  background: #0c1421;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+
+.shell {
+  width: min(1180px, 91%);
+  margin-inline: auto;
+}
+
+.catalog a {
+  color: inherit;
+  text-decoration: none;
+}
+.catalog button {
+  cursor: pointer;
+}
+.catalog :deep(:focus-visible) {
+  outline: 3px solid #99baff;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+}
+.skip:focus {
+  top: 6px;
+  z-index: 3;
+  padding: 12px;
+  background: var(--surface);
+}
+.top-bar {
+  background: #101b2a;
+  border-bottom: 1px solid var(--line);
+}
+.top-bar :deep(.tv-menu-container) {
+  height: 76px;
+  width: min(1180px, 91%);
+}
+.top-bar :deep(.tv-menu-icon) {
+  display: none !important;
+}
+.top-bar :deep(.tv-menu-items) {
+  gap: 24px;
+}
+.top-bar :deep(.tv-menu-image:hover) {
+  transform: none;
+}
+.brand,
+.github,
+.install,
+.install button,
+.filters {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.8px;
+}
+.brand span {
+  color: var(--accent);
+  margin-left: 5px;
+}
+.top-bar :deep(.brand img) {
+  width: 38px;
+  height: 38px;
+  margin-right: 10px;
+}
+.github img {
+  width: 23px;
+  height: 23px;
+}
+.blog {
+  font-size: 15px;
+  font-weight: 550;
+}
+.blog:hover {
+  color: var(--accent);
+}
+
+.top-bar :deep(.tv-search-icon) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: auto;
+  height: 40px;
+  padding: 0 11px;
+  color: var(--muted);
+  background: #0b1421;
+  border: 1px solid #364861;
+  border-radius: 9px;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+.top-bar :deep(.tv-search-icon svg) {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.top-bar :deep(.tv-search-icon::before) {
+  content: 'Search components';
+  order: 1;
+}
+.top-bar :deep(.tv-search-icon::after) {
+  content: 'Ctrl K';
+  order: 2;
+  margin-left: 16px;
+  font: 12px monospace;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+.top-bar :deep(.tv-search-icon:hover) {
+  border-color: var(--accent);
+}
+.top-bar :deep(.tv-search-results) {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 48px 0 30px;
+}
+h1 {
+  font:
+    720 clamp(32px, 4vw, 46px)/1.16 system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.intro p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 17px;
+}
+.install {
+  position: relative;
+  background: #101c2c;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding-left: 16px;
+  gap: 12px;
+}
+.install code {
+  font:
+    14px/1.5 Consolas,
+    monospace;
+  user-select: all;
+}
+.install code::before {
+  content: '$ ';
+  color: var(--accent);
+}
+.install button {
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+}
+.install button:hover {
+  color: var(--accent);
+}
+.install span {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.filters {
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.filters label {
+  display: none;
+}
+.filters select {
+  padding: 10px 8px;
+  color: var(--accent);
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+.filters button {
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font:
+    550 15px/20px system-ui,
+    sans-serif;
+}
+.filters button:hover {
+  color: white;
+}
+.filters button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.filters span {
+  margin-left: 7px;
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 2px 6px;
+  background: #203d3e;
+}
+
+.container-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding-bottom: 64px;
+}
+.entry {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 0.18s;
+}
+.entry:hover,
+.entry:focus-within {
+  border-color: #56768a;
+}
+.entry :deep(.tv-card-body),
+.entry :deep(.tv-card-body .tv-card) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: inherit;
+  align-items: stretch;
+  justify-content: start;
+  box-shadow: none;
+  transform: none;
+}
+.entry :deep(.tv-card-body .tv-card-image) {
+  position: static;
+  min-width: 0;
+  width: 100%;
+  height: var(--preview);
+  border-radius: 15px 15px 0 0;
+  background: #1a2a40;
+}
+.entry :deep(.tv-card-image img) {
+  padding: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.entry :deep(.tv-card .tv-card-content) {
+  align-items: stretch;
+  justify-content: start;
+  margin: 0;
+  min-height: 0;
+  padding: 19px 21px 0;
+  flex: 1;
+}
+.entry :deep(.tv-card .tv-card-content .tv-card-title) {
+  width: auto;
+  min-height: 0;
+  margin: 0 70px 9px 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+  color: #f2f7ff;
+  font:
+    680 20px/26px system-ui,
+    sans-serif;
+  letter-spacing: -0.5px;
+  border-radius: 0;
+}
+.version {
+  position: absolute;
+  top: calc(var(--preview) + 20px);
+  right: 20px;
+  padding: 4px 7px;
+  color: #bed0e5;
+  border: 1px solid #33455a;
+  border-radius: 6px;
+  font:
+    12px/14px Consolas,
+    monospace;
+}
+.entry :deep(.tv-card .tv-card-content .tv-card-description) {
+  text-align: left;
+  font:
+    400 15px/1.5 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  padding: 0;
+  color: var(--muted);
+  margin: 0;
+}
+.entry :deep(.tv-card .tv-card-action),
+.entry :deep(.tv-card .tv-card-action .tv-card-button) {
+  position: static;
+  width: 100%;
+}
+.entry :deep(.tv-card .tv-card-action) {
+  padding: 22px 21px 20px;
+}
+.entry :deep(.tv-card-button) {
+  justify-content: space-between;
+}
+.entry :deep(.tv-card-button .tv-btn) {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 16px;
+  margin: 0;
+  font:
+    650 14px system-ui,
+    sans-serif;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #09251d;
+  box-shadow: none;
+}
+.entry :deep(.tv-card-button .tv-btn:last-child) {
+  background: transparent;
+  color: #c1d0e3;
+  padding-inline: 8px;
+}
+.entry :deep(.tv-card-button .tv-btn:hover) {
+  background: #8ff3cf;
+  color: #09251d;
+}
+.entry :deep(.tv-card-button .tv-btn:last-child:hover) {
+  background: #213349;
+  color: white;
+}
+
+@media (max-width: 1000px) {
+  .container-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 32px 0 24px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .filters {
+    gap: 0 18px;
+    flex-wrap: wrap;
+  }
+  .filters button {
+    font-size: 14px;
+  }
+  .top-bar :deep(.tv-menu-items) {
+    gap: 14px;
+  }
+  .top-bar :deep(.tv-search-icon::before),
+  .top-bar :deep(.tv-search-icon::after) {
+    display: none;
+  }
+  .top-bar :deep(.tv-search) {
+    order: 0;
+  }
+  .top-bar :deep(.tv-menu-container) {
+    height: 64px;
+  }
+  .entry :deep(.tv-card-button .tv-btn) {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .container-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .top-bar :deep(.brand img) {
+    width: 31px;
+    height: 31px;
+    margin-right: 6px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .filters {
+    border: 0;
+    margin-bottom: 18px;
+  }
+  .filters button {
+    display: none;
+  }
+  .filters label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 14px;
+  }
+  .filters label span {
+    margin-left: auto;
+    color: var(--muted);
+    background: none;
+    padding: 0;
+  }
+  .install code {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  .blog,
+  .filters label span {
+    display: none;
+  }
+}

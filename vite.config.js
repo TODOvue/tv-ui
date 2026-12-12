@@ -33,6 +33,10 @@ export default defineConfig(({ command, mode }) => {
     resolve: {
       alias: aliases,
     },
+    // Lazy demos import a UMD dependency that Vite's initial scan cannot see.
+    optimizeDeps: {
+      include: ['@todovue/tv-demo > vue3-markdown-it'],
+    },
     plugins: [
       vue(),
       isDemo && {
