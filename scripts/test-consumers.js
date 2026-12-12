@@ -17,7 +17,9 @@ delete env.NODE_PATH;
 function pnpm(cwd, ...args) {
   const native = /\.exe$/i.test(cli) || !path.extname(cli);
   execFileSync(native ? cli : process.execPath, native ? args : [cli, ...args], {
-    cwd, env, stdio: 'inherit',
+    cwd,
+    env,
+    stdio: 'inherit',
   });
 }
 
@@ -36,14 +38,17 @@ function install(name, tarball, tools) {
     },
   };
   fs.writeFileSync(path.join(cwd, 'package.json'), JSON.stringify(manifest, null, 2));
-  fs.writeFileSync(path.join(cwd, 'pnpm-workspace.yaml'), [
-    'allowBuilds:',
-    '  esbuild: true',
-    "  '@parcel/watcher': true",
-    "  vue-demi: false",
-    "  sharp: false",
-    "  unrs-resolver: false",
-  ].join('\n'));
+  fs.writeFileSync(
+    path.join(cwd, 'pnpm-workspace.yaml'),
+    [
+      'allowBuilds:',
+      '  esbuild: true',
+      "  '@parcel/watcher': true",
+      '  vue-demi: false',
+      '  sharp: false',
+      '  unrs-resolver: false',
+    ].join('\n')
+  );
   pnpm(cwd, 'install', '--no-frozen-lockfile');
   return cwd;
 }
@@ -58,8 +63,22 @@ try {
     fs.copyFileSync('tests/consumers/' + file, path.join(vue, file));
   }
   fs.copyFileSync('tests/consumer.ts', path.join(vue, 'consumer.ts'));
-  pnpm(vue, 'exec', 'tsc', '--ignoreConfig', '--noEmit', '--strict', '--noUncheckedSideEffectImports',
-    '--module', 'esnext', '--moduleResolution', 'bundler', '--target', 'esnext', 'consumer.ts');
+  pnpm(
+    vue,
+    'exec',
+    'tsc',
+    '--ignoreConfig',
+    '--noEmit',
+    '--strict',
+    '--noUncheckedSideEffectImports',
+    '--module',
+    'esnext',
+    '--moduleResolution',
+    'bundler',
+    '--target',
+    'esnext',
+    'consumer.ts'
+  );
 
   const nuxt = install('nuxt', archive, { nuxt: '4.6.4', playwright: '1.64.1' });
   fs.cpSync('tests/consumers', nuxt, { recursive: true });

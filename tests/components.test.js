@@ -11,7 +11,10 @@ const catalog = readJSON('components.json');
 
 test('every demo retains its public slug and both TV-Demo URLs', () => {
   const active = catalog.filter((item) => item.demo);
-  assert.deepEqual(Object.keys(componentRegistry), active.map((item) => item.slug));
+  assert.deepEqual(
+    Object.keys(componentRegistry),
+    active.map((item) => item.slug)
+  );
   for (const { name, slug, packageName } of active) {
     const folder = packageName.split('/')[1];
     const card = components.find((item) => item.title === name);
@@ -61,7 +64,9 @@ function fixture(t) {
       const folder = 'node_modules/' + name + '/';
       pkg.dependencies[name] = version;
       write(folder + 'package.json', {
-        name, version, type: 'module',
+        name,
+        version,
+        type: 'module',
         exports: { '.': { import: './index.js' }, './demo': './demo.vue' },
       });
       write(folder + 'index.js', 'export const TvInput = {}; export const TvCard = {};');

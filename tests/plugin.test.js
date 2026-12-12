@@ -58,8 +58,14 @@ function configure(options) {
 
 test('Nuxt registers components, imports and nested styles once', () => {
   const { entries, imports, css } = configure({ components: ['TvCard', 'TvAlert'] });
-  assert.deepEqual(entries.map((item) => item.pascalName), ['TvAlert', 'TvCard']);
-  assert.deepEqual(imports.map((item) => item.name), ['useAlert']);
+  assert.deepEqual(
+    entries.map((item) => item.pascalName),
+    ['TvAlert', 'TvCard']
+  );
+  assert.deepEqual(
+    imports.map((item) => item.name),
+    ['useAlert']
+  );
   assert.equal(css[0], 'app.css');
   assert.equal(css.length, 5);
   assert.ok(css.some((file) => file.endsWith('/button/component.css')));
@@ -89,7 +95,10 @@ test('direct imports match the plugin in ESM and CommonJS', async () => {
 
 test('the complete stylesheet leaves the host document alone', () => {
   const css = readFileSync(new URL('../dist/tv-ui.css', import.meta.url), 'utf8');
-  assert.doesNotMatch(css, /(?:^|[},\n])(?:body|html|\*|:root|h[1-6]|\.dark-mode|\.light-mode)\s*[{,]/);
+  assert.doesNotMatch(
+    css,
+    /(?:^|[},\n])(?:body|html|\*|:root|h[1-6]|\.dark-mode|\.light-mode)\s*[{,]/
+  );
   assert.doesNotMatch(css, /fonts\.googleapis\.com/);
   assert.doesNotMatch(css, /:deep\(/);
   assert.match(css, /\.tv-btn\{/);

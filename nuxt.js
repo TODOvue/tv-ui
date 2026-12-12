@@ -1,12 +1,13 @@
 import { fileURLToPath } from 'node:url';
 import catalog from './dist/components.js';
 
-const resolve = (file) => fileURLToPath(new URL('./dist/' + file, import.meta.url)).replaceAll('\\', '/');
+const resolve = (file) =>
+  fileURLToPath(new URL('./dist/' + file, import.meta.url)).replaceAll('\\', '/');
 
 export default function tvUiModule(options = {}, nuxt) {
   const { components, css = true, composables = true } = options;
-  const selected = catalog.filter(({ name }) =>
-    components === undefined || (components !== false && components.includes(name))
+  const selected = catalog.filter(
+    ({ name }) => components === undefined || (components !== false && components.includes(name))
   );
 
   nuxt.hook('components:extend', (entries) => {

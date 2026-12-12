@@ -5,7 +5,7 @@ import { provide } from 'vue';
 import { resolvePath } from './registry';
 
 provide('TV_DEMO_CONTEXT', {
-  resolvePath
+  resolvePath,
 });
 </script>
 

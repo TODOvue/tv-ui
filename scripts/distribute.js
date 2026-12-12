@@ -11,7 +11,7 @@ const manifest = [];
 // Keep site-wide resets and hosted font imports confined to the demo application.
 function stylesheet(item, meta) {
   const target = meta.exports['./style.css'];
-  const file = typeof target === 'string' ? target : target.import ?? target.default;
+  const file = typeof target === 'string' ? target : (target.import ?? target.default);
   const css = postcss.parse(fs.readFileSync(`node_modules/${item.packageName}/${file}`, 'utf8'));
   css.walkAtRules(/^(charset|import)$/, (rule) => rule.remove());
   css.walkRules((rule) => {
@@ -41,8 +41,14 @@ function stylesheet(item, meta) {
 // Some upstream packages only ship declarations that refer to missing .vue files.
 // Use the public Vue runtime prop definitions to keep consumer types self-contained.
 const constructors = new Map([
-  [String, 'string'], [Boolean, 'boolean'], [Number, 'number'], [Date, 'Date'],
-  [Array, 'unknown[]'], [Object, 'object'], [Function, 'Function'], [Symbol, 'symbol'],
+  [String, 'string'],
+  [Boolean, 'boolean'],
+  [Number, 'number'],
+  [Date, 'Date'],
+  [Array, 'unknown[]'],
+  [Object, 'object'],
+  [Function, 'Function'],
+  [Symbol, 'symbol'],
 ]);
 
 function declaration(item, component) {
@@ -50,7 +56,9 @@ function declaration(item, component) {
     const types = [prop?.type ?? prop].flat().map((type) => constructors.get(type) ?? 'unknown');
     return `  ${JSON.stringify(key)}${prop?.required ? '' : '?'}: ${types.join(' | ')};`;
   });
-  const events = Array.isArray(component.emits) ? component.emits : Object.keys(component.emits ?? {});
+  const events = Array.isArray(component.emits)
+    ? component.emits
+    : Object.keys(component.emits ?? {});
   const composables = (item.composables ?? []).map((key) =>
     fs.readFileSync(`scripts/types/${key}.d.ts`, 'utf8')
   );
@@ -78,8 +86,9 @@ for (const item of catalog) {
     sheets.set(packageName, stylesheet(item, meta));
     write(dir + '/component.css', sheets.get(packageName));
   }
-  const dependencies = Object.keys({ ...meta.dependencies, ...meta.peerDependencies })
-    .filter((key) => packages.has(key));
+  const dependencies = Object.keys({ ...meta.dependencies, ...meta.peerDependencies }).filter(
+    (key) => packages.has(key)
+  );
   manifest.push({ name, dir, styles, composables, dependencies });
 }
 
@@ -103,13 +112,19 @@ write('tv-ui.css', [...sheets.values()].join('\n'));
 write('tv-ui.d.ts', declarations);
 write('css.d.ts', 'export {};');
 const entries = manifest.map(({ name, dir, composables, sheets }) => ({
-  name, dir, composables, sheets,
+  name,
+  dir,
+  composables,
+  sheets,
 }));
 write('components.js', 'export default ' + JSON.stringify(entries, null, 2) + ';');
-write('nuxt.d.ts', `export interface TvUiOptions {
+write(
+  'nuxt.d.ts',
+  `export interface TvUiOptions {
   components?: false | Array<${manifest.map((item) => "'" + item.name + "'").join(' | ')}>;
   css?: boolean;
   composables?: boolean;
 }
 declare function tvUiModule(options: TvUiOptions, nuxt: unknown): void;
-export default tvUiModule;`);
+export default tvUiModule;`
+);

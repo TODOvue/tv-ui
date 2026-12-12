@@ -23,10 +23,15 @@ export async function vueTest(browser, catalog) {
       pair: "import { TvButton, TvCard } from '@todovue/tv-ui';",
       plugin: "import TvUi from '@todovue/tv-ui';",
     };
-    fs.writeFileSync('index.html', `<!doctype html>
+    fs.writeFileSync(
+      'index.html',
+      `<!doctype html>
       <style>body{margin:13px} h1{font-size:27px}</style>
-      <h1>Consumer</h1><div id="app"></div><script type="module" src="/main.js"></script>`);
-    fs.writeFileSync('main.js', `${imports[mode]}
+      <h1>Consumer</h1><div id="app"></div><script type="module" src="/main.js"></script>`
+    );
+    fs.writeFileSync(
+      'main.js',
+      `${imports[mode]}
       import '@todovue/tv-ui/${single ? 'button/' : global ? '' : 'card/'}style.css';
       import { createApp, h, ref, resolveComponent } from 'vue';
       const app = createApp({
@@ -37,17 +42,23 @@ export async function vueTest(browser, catalog) {
               buttonText: 'Increment', onClickButton: () => count.value++
             }),
             h('output', String(count.value)),
-            ${single ? '' : `h(${global ? "resolveComponent('TvCard')" : 'TvCard'}, {
+            ${
+              single
+                ? ''
+                : `h(${global ? "resolveComponent('TvCard')" : 'TvCard'}, {
               configCard: { title: 'Card' }
-            })`}
+            })`
+            }
           ]);
         }
       });
       ${global ? 'app.use(TvUi);' : ''}
-      app.mount('#app');`);
+      app.mount('#app');`
+    );
     const outDir = 'dist-' + mode;
     const { output } = await build({ configFile: false, logLevel: 'error', build: { outDir } });
-    sizes[mode] = output.filter((file) => file.fileName.endsWith('.css'))
+    sizes[mode] = output
+      .filter((file) => file.fileName.endsWith('.css'))
       .reduce((size, file) => size + Buffer.byteLength(file.source), 0);
     if (!global) {
       const modules = output.flatMap((file) => Object.keys(file.modules ?? {}));

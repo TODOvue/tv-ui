@@ -3,8 +3,18 @@ import parser from '@typescript-eslint/parser';
 import vue from 'eslint-plugin-vue';
 
 const globals = Object.fromEntries(
-  ['console', 'process', 'Buffer', 'URL', 'fetch', 'AbortSignal', 'window', 'document', 'history', 'getComputedStyle']
-    .map((name) => [name, 'readonly'])
+  [
+    'console',
+    'process',
+    'Buffer',
+    'URL',
+    'fetch',
+    'AbortSignal',
+    'window',
+    'document',
+    'history',
+    'getComputedStyle',
+  ].map((name) => [name, 'readonly'])
 );
 
 export default [

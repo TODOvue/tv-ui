@@ -59,9 +59,12 @@ async function preflight() {
   });
 
   const archive = fs.readFileSync(process.env.TV_UI_RELEASE_ARCHIVE);
-  const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/${version}`, {
-    signal: AbortSignal.timeout(15000),
-  });
+  const response = await fetch(
+    `https://registry.npmjs.org/${encodeURIComponent(name)}/${version}`,
+    {
+      signal: AbortSignal.timeout(15000),
+    }
+  );
   const integrity = response.ok ? (await response.json()).dist?.integrity : undefined;
   const publish = shouldPublish(response.status, integrity, archive, state);
   output('state', state);

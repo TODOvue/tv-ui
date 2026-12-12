@@ -26,8 +26,12 @@ test('only the current merge can create a new release', () => {
 
 test('a retry must match the release commit, parent and exact tag', () => {
   const retry = {
-    tag: 'v1.0.2', merge: 'merged', main: 'release', tagged: 'release',
-    parent: 'merged', subject: 'chore(release): v1.0.2',
+    tag: 'v1.0.2',
+    merge: 'merged',
+    main: 'release',
+    tagged: 'release',
+    parent: 'merged',
+    subject: 'chore(release): v1.0.2',
   };
   assert.equal(releaseState(retry), 'resume');
   for (const field of ['subject', 'parent', 'tagged', 'main']) {

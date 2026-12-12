@@ -6,7 +6,10 @@ const { alerts } = useAlert();
 <template>
   <main>
     <h1>Consumer</h1>
-    <TvButton button-text="Increment" @click-button="count++" />
+    <TvButton
+      button-text="Increment"
+      @click-button="count++"
+    />
     <output>{{ count }}</output>
     <span id="alerts">{{ alerts.length }}</span>
     <TvCard :config-card="{ title: 'Example card' }" />
@@ -14,6 +17,10 @@ const { alerts } = useAlert();
 </template>
 
 <style>
-body { margin: 13px; }
-h1 { font-size: 27px; }
+body {
+  margin: 13px;
+}
+h1 {
+  font-size: 27px;
+}
 </style>

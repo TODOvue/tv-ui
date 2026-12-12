@@ -38,9 +38,12 @@ export async function openPage(browser, root, intercept) {
 export async function checkInteraction(page) {
   await page.getByRole('button', { name: 'Increment', exact: true }).click();
   await page.locator('output').getByText('1', { exact: true }).waitFor();
-  assert.deepEqual(await page.evaluate(() => [
-    getComputedStyle(document.body).margin,
-    getComputedStyle(document.querySelector('h1')).fontSize,
-    getComputedStyle(document.querySelector('button')).display,
-  ]), ['13px', '27px', 'inline-flex']);
+  assert.deepEqual(
+    await page.evaluate(() => [
+      getComputedStyle(document.body).margin,
+      getComputedStyle(document.querySelector('h1')).fontSize,
+      getComputedStyle(document.querySelector('button')).display,
+    ]),
+    ['13px', '27px', 'inline-flex']
+  );
 }
