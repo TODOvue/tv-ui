@@ -46,7 +46,6 @@ function entry(catalog) {
   const names = catalog.map(({ name }) => name);
   const exports = [...names, ...catalog.flatMap((item) => item.composables ?? [])];
   return header + `import type { Plugin } from 'vue';
-import './style.scss';
 ${imports.join('\n')}
 
 const components = {
@@ -133,9 +132,29 @@ export async function sync(root, { check = false, library = false } = {}) {
   const styles = catalog.filter((item) => item.styles).map((item) => item.packageName + '/style.css');
   const outputs = new Map([
     ['src/entry.ts', entry(catalog)],
-    ['component-styles.js', header + 'export default ' + JSON.stringify(styles, null, 2) + ';\n'],
     ['src/_component-styles.scss', header + styles.map((s) => `@import "${s}";`).join('\n') + '\n'],
   ]);
+  if (pkg.name === '@todovue/tv-ui') {
+    const css = (file) => ({ types: './dist/css.d.ts', default: file });
+    const exports = {
+      '.': { types: './' + pkg.types, import: './' + pkg.module, require: './' + pkg.main },
+      './style.css': css('./dist/tv-ui.css'),
+      './nuxt': { types: './dist/nuxt.d.ts', default: './nuxt.js' },
+    };
+    for (const { packageName, styles } of catalog) {
+      const key = './' + subpath(packageName);
+      const dir = './dist/' + subpath(packageName);
+      exports[key] = {
+        types: dir + '/index.d.ts',
+        import: dir + '/index.js',
+        require: dir + '/index.cjs',
+      };
+      if (styles) exports[key + '/style.css'] = css(dir + '/style.css');
+    }
+    if (JSON.stringify(exports) !== JSON.stringify(pkg.exports)) {
+      outputs.set('package.json', JSON.stringify({ ...pkg, exports }, null, 2) + '\n');
+    }
+  }
   if (!library) outputs.set('src/generated-catalog.js', demos(catalog));
   const stale = library ? [] : documentation(root, catalog, outputs);
   const changes = [...stale];
@@ -153,4 +172,8 @@ export async function sync(root, { check = false, library = false } = {}) {
   if (check && changes.length) throw new Error('Run components:sync for ' + changes.join(', '));
   for (const file of stale) fs.unlinkSync(path.join(root, file));
   return { count: catalog.length, changes };
+}
+
+export function subpath(packageName) {
+  return packageName.slice('@todovue/tv-'.length);
 }

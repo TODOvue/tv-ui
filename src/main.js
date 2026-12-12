@@ -7,7 +7,7 @@ import { TvScrollTop } from '@todovue/tv-scroll-top'
 import { TvFooter } from '@todovue/tv-footer'
 import { TvProgressBar } from '@todovue/tv-progress-bar'
 
-import './style.scss'
+import './demo.scss'
 import TvUi from './App.vue'
 
 const app = createApp(TvUi)

@@ -101,53 +101,33 @@ import '@todovue/tv-ui/style.css'
 
 This points to `./dist/tv-ui.css` (via `exports["./style.css"]`).
 
-### What about per-component styles?
-You can also import styles from each package:
+### Per-component styles
+
+Use the package name without the `tv-` prefix, for example `button` or `progress-bar`.
+
 ```js
-import '@todovue/tv-button/style.css'
-import '@todovue/tv-card/style.css'
+import { TvButton } from '@todovue/tv-ui/button'
+import '@todovue/tv-ui/button/style.css'
 ```
 
-This is useful if you:
-- only use 1–2 components,
-- want to control exactly what CSS gets into your bundle,
-- or are migrating gradually.
+Each stylesheet includes the styles of nested TODOvue components. For example, `card/style.css` includes the button and label styles. TvRelativeTime has no stylesheet. Choose either the complete stylesheet or the component styles for your application.
 
 ## Nuxt (SSR) / Nuxt Module
-This package publishes a Nuxt module at `@todovue/tv-ui/nuxt` that **injects the CSS** of `@todovue/*` packages into `nuxt.options.css`.
 
-### Setup
+Add `@todovue/tv-ui/nuxt` to the modules array to enable component auto-imports, the useAlert composable and styles. To select a subset, pass the public Vue component names in the module options.
+
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
   modules: [
-    '@todovue/tv-ui/nuxt'
-  ]
+    ['@todovue/tv-ui/nuxt', {
+      components: ['TvButton', 'TvCard', 'TvAlert'],
+    }],
+  ],
 })
 ```
 
-### Plugin registration (optional)
-You can register all components globally:
-```ts
-// plugins/tv-ui.ts
-import { defineNuxtPlugin } from '#app'
-import TvUi from '@todovue/tv-ui'
-
-export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.vueApp.use(TvUi)
-})
-```
-
-Or import them locally:
-```vue
-<script setup>
-import { TvButton } from '@todovue/tv-ui'
-</script>
-
-<template>
-  <TvButton>Hello</TvButton>
-</template>
-```
+The module includes each required stylesheet once. Set `css: false` to manage styles manually or `composables: false` to disable composable auto-imports. Selecting TvAlert enables useAlert by default.
 
 ## Exported components
 Currently `@todovue/tv-ui` re-exports:

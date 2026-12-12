@@ -1,6 +1,5 @@
 // Generated from components.json by components:sync.
 import type { Plugin } from 'vue';
-import './style.scss';
 import { TvAlert, useAlert } from '@todovue/tv-alert';
 import { TvArticle } from '@todovue/tv-article';
 import { TvBreadcrumbs } from '@todovue/tv-breadcrumbs';
