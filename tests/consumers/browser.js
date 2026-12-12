@@ -20,9 +20,14 @@ export async function openPage(browser, root, intercept) {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
     if (await intercept?.(route, url.pathname)) return;
-    const file = route.request().isNavigationRequest() ? 'index.html' : url.pathname.slice(1);
-    const target = path.resolve(root, file);
+    const file = url.pathname.slice(1);
+    const target = route.request().isNavigationRequest()
+      ? path.resolve(root, file, 'index.html')
+      : path.resolve(root, file);
     if (!target.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(target)) {
+      if (route.request().isNavigationRequest() && fs.existsSync(path.join(root, '404.html'))) {
+        return route.fulfill({ status: 404, path: path.resolve(root, '404.html') });
+      }
       return route.fulfill({ status: 404 });
     }
     return route.fulfill({ path: target });

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { openPage, origin } from './browser.js';
 
 async function navigate(page, slug) {
@@ -12,10 +14,14 @@ async function expectDemo(page, name) {
   await page.locator('.tv-demo-footer-brand-text').filter({ hasText: name }).first().waitFor();
 }
 
-export async function catalogTest(browser, root, catalog) {
+export async function catalogTest(browser, root, catalog, version) {
+  for (const { slug } of catalog) {
+    assert.ok(fs.existsSync(path.join(root, slug, 'index.html')), slug);
+  }
   const { page, check } = await openPage(browser, root);
   await page.goto(origin);
   await page.locator('.container-cards .tv-card').first().waitFor();
+  assert.equal(await page.locator('.tv-footer__version').textContent(), 'v' + version);
   assert.equal(await page.locator('.container-cards .tv-card').count(), catalog.length);
   await page.locator('.tv-search-icon').first().click();
   const input = page.locator('.tv-search-input');
@@ -29,9 +35,11 @@ export async function catalogTest(browser, root, catalog) {
   await page.waitForURL('**/button');
   await expectDemo(page, 'TvButton');
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.reload();
+  assert.equal((await page.reload()).status(), 200);
   await expectDemo(page, 'TvButton');
-  await navigate(page, 'constructor');
+  assert.equal((await page.goto(origin + '/button/')).status(), 200);
+  await expectDemo(page, 'TvButton');
+  assert.equal((await page.goto(origin + '/constructor')).status(), 404);
   await page.getByRole('alert').filter({ hasText: 'does not exist' }).waitFor();
   await page.getByRole('link', { name: 'Back to components' }).click();
   await page.locator('.container-cards .tv-card').first().waitFor();

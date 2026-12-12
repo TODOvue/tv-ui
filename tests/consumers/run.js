@@ -9,7 +9,8 @@ const project = process.argv[2];
 const catalog = JSON.parse(fs.readFileSync(path.join(project, 'components.json'), 'utf8'));
 const browser = await chromium.launch({ channel: process.env.TV_UI_BROWSER_CHANNEL });
 try {
-  await catalogTest(browser, path.join(project, 'dist-demo'), catalog.filter((item) => item.demo));
+  const { version } = JSON.parse(fs.readFileSync(path.join(project, 'package.json'), 'utf8'));
+  await catalogTest(browser, path.join(project, 'dist-demo'), catalog.filter((item) => item.demo), version);
   const cwd = process.cwd();
   try {
     process.chdir(path.resolve(cwd, '../vue'));

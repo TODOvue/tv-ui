@@ -4,6 +4,7 @@ import dts from 'vite-plugin-dts';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { components } from './src/generated-catalog.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -27,13 +28,25 @@ export default defineConfig(({ command, mode }) => {
     : {};
 
   return {
-    base: isDemo ? './' : undefined,
+    base: '/',
     publicDir: isDemo ? 'public' : false,
     resolve: {
       alias: aliases,
     },
     plugins: [
       vue(),
+      isDemo && {
+        name: 'tv-ui-demo-pages',
+        writeBundle({ dir }) {
+          const index = path.join(dir, 'index.html');
+          for (const { link } of components) {
+            const folder = path.join(dir, link);
+            fs.mkdirSync(folder, { recursive: true });
+            fs.copyFileSync(index, path.join(folder, 'index.html'));
+          }
+          fs.copyFileSync(index, path.join(dir, '404.html'));
+        },
+      },
       // Load the ESM entries of the individual packages in Node >=20.19.
       !isDemo && {
         name: 'tv-ui-commonjs-entry',

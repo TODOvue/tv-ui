@@ -235,7 +235,8 @@
   ],
   "scripts": {
     "lint": "eslint . --max-warnings 0",
-    "test": "pnpm run lint && pnpm run components:validate && pnpm run test:components && pnpm run build && pnpm run test:plugin",
+    "test": "pnpm run lint && pnpm run components:validate && pnpm run test:release && pnpm run test:components && pnpm run build && pnpm run test:plugin",
+    "test:release": "node --test tests/release.test.js",
     "test:consumers": "node scripts/test-consumers.js",
     "verify": "pnpm run test && pnpm run build:demo && pnpm run test:consumers",
     "dev": "node scripts/components.js sync && vite",

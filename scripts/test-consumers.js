@@ -67,6 +67,9 @@ try {
     pnpm(nuxt, 'exec', 'playwright', 'install', 'chromium');
   }
   execFileSync(process.execPath, ['run.js', project], { cwd: nuxt, env, stdio: 'inherit' });
+  if (env.TV_UI_RELEASE_ARCHIVE) {
+    fs.copyFileSync(path.join(temp, archive), env.TV_UI_RELEASE_ARCHIVE);
+  }
 } finally {
   fs.rmSync(temp, { recursive: true, force: true, maxRetries: 3 });
 }
