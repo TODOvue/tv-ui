@@ -1,0 +1,46 @@
+name: Validate pull request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tv-ui-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: TV-UI checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check Prettier formatting
+        run: pnpm run format:check
+
+      - name: Run ESLint, registry checks, tests, type checks and library build
+        run: pnpm run test
+
+      - name: Build demo catalog
+        run: pnpm run build:demo
+
+      - name: Test packed library, Vue, Nuxt and browser navigation
+        run: pnpm run test:consumers
+        env:
+          TV_UI_BROWSER_CHANNEL: chrome

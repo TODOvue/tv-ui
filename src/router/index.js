@@ -5,14 +5,14 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: () => import('../views/Home.vue')
+    component: () => import('../views/Home.vue'),
   },
   {
     path: '/:slug',
     name: 'documentation',
     component: SlugDemo,
-    props: true
-  }
+    props: true,
+  },
 ];
 
 export const router = createRouter({

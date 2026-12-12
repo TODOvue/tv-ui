@@ -1,0 +1,223 @@
+[
+  {
+    "name": "TvAlert",
+    "packageName": "@todovue/tv-alert",
+    "slug": "alert",
+    "description": "Show success, warning and error messages with timed dismissal.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766205413/ui.todovue.blog_alert__rnh8yu.png",
+    "source": "https://github.com/TODOvue/tv-alert",
+    "styles": true,
+    "demo": true,
+    "composables": ["useAlert"],
+    "category": "Feedback"
+  },
+  {
+    "name": "TvArticle",
+    "packageName": "@todovue/tv-article",
+    "slug": "article",
+    "description": "Style long-form content with headings, quotes, tables and code blocks.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766892751/ui.todovue.blog_article__vx6acm.png",
+    "source": "https://github.com/TODOvue/tv-article",
+    "styles": true,
+    "demo": true,
+    "category": "Content"
+  },
+  {
+    "name": "TvBreadcrumbs",
+    "packageName": "@todovue/tv-breadcrumbs",
+    "slug": "breadcrumbs",
+    "description": "Show the current page and its parent links in a navigation trail.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766878811/ui.todovue.blog_breadcrumbs__isnehv.png",
+    "source": "https://github.com/TODOvue/tv-breadcrumbs",
+    "styles": true,
+    "demo": true,
+    "category": "Navigation"
+  },
+  {
+    "name": "TvButton",
+    "packageName": "@todovue/tv-button",
+    "slug": "button",
+    "description": "Trigger actions with variants, icons and loading states.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766200611/ui.todovue.blog_button__qzjlkm.png",
+    "source": "https://github.com/TODOvue/tv-button",
+    "styles": true,
+    "demo": true,
+    "category": "Actions"
+  },
+  {
+    "name": "TvCard",
+    "packageName": "@todovue/tv-card",
+    "slug": "card",
+    "description": "Group an image, labels and actions in a horizontal or vertical card.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766885501/ui.todovue.blog_card__jchea8.png",
+    "source": "https://github.com/TODOvue/tv-card",
+    "styles": true,
+    "demo": true,
+    "category": "Content"
+  },
+  {
+    "name": "TvDemo",
+    "packageName": "@todovue/tv-demo",
+    "slug": "demo",
+    "description": "Explore component variants, copy code and read documentation.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766200746/ui.todovue.blog_demo__yc575k.png",
+    "source": "https://github.com/TODOvue/tv-demo",
+    "styles": true,
+    "demo": true,
+    "category": "Content"
+  },
+  {
+    "name": "TvFooter",
+    "packageName": "@todovue/tv-footer",
+    "slug": "footer",
+    "description": "Organize site links, social profiles and copyright information.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1767830345/ui.todovue.blog_footer__ghnidk.png",
+    "source": "https://github.com/TODOvue/tv-footer",
+    "styles": true,
+    "demo": true,
+    "category": "Layout"
+  },
+  {
+    "name": "TvHero",
+    "packageName": "@todovue/tv-hero",
+    "slug": "hero",
+    "description": "Introduce a page with a headline, supporting text and actions.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766206973/ui.todovue.blog_hero__l1htih.png",
+    "source": "https://github.com/TODOvue/tv-hero",
+    "styles": true,
+    "demo": true,
+    "category": "Layout"
+  },
+  {
+    "name": "TvLabel",
+    "packageName": "@todovue/tv-label",
+    "slug": "label",
+    "description": "Highlight tags, categories and statuses with compact labels.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766200822/ui.todovue.blog_label__bibnjt.png",
+    "source": "https://github.com/TODOvue/tv-label",
+    "styles": true,
+    "demo": true,
+    "category": "Content"
+  },
+  {
+    "name": "TvMenu",
+    "packageName": "@todovue/tv-menu",
+    "slug": "menu",
+    "description": "Combine branding, navigation and search in a responsive header.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766882067/ui.todovue.blog_menu__getfba.png",
+    "source": "https://github.com/TODOvue/tv-menu",
+    "styles": true,
+    "demo": true,
+    "category": "Navigation"
+  },
+  {
+    "name": "TvModal",
+    "packageName": "@todovue/tv-modal",
+    "slug": "modal",
+    "description": "Ask for confirmation or show details in a dialog.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766610317/ui.todovue.blog_modal__rby6ng.png",
+    "source": "https://github.com/TODOvue/tv-modal",
+    "styles": true,
+    "demo": true,
+    "category": "Feedback"
+  },
+  {
+    "name": "TvPagination",
+    "packageName": "@todovue/tv-pagination",
+    "slug": "pagination",
+    "description": "Move through pages of results and track the current page.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766884791/ui.todovue.blog_pagination__hgn1gg.png",
+    "source": "https://github.com/TODOvue/tv-pagination",
+    "styles": true,
+    "demo": true,
+    "category": "Navigation"
+  },
+  {
+    "name": "TvProgressBar",
+    "packageName": "@todovue/tv-progress-bar",
+    "slug": "progressbar",
+    "description": "Display reading progress with optional checkpoints.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1767751482/ui.todovue.blog_progressbar__szhdnu.png",
+    "source": "https://github.com/TODOvue/tv-progress-bar",
+    "styles": true,
+    "demo": true,
+    "category": "Feedback"
+  },
+  {
+    "name": "TvRelativeTime",
+    "packageName": "@todovue/tv-relative-time",
+    "slug": "relativetime",
+    "description": "Show relative dates that update as time passes.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766201222/ui.todovue.blog_relativetime__bmkiyv.png",
+    "source": "https://github.com/TODOvue/tv-relative-time",
+    "styles": false,
+    "demo": true,
+    "category": "Content"
+  },
+  {
+    "name": "TvScrollTop",
+    "packageName": "@todovue/tv-scroll-top",
+    "slug": "scrolltop",
+    "description": "Return to the top of a long page with a floating button.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1767073326/ui.todovue.blog_scrolltop__pcky22.png",
+    "source": "https://github.com/TODOvue/tv-scroll-top",
+    "styles": true,
+    "demo": true,
+    "category": "Navigation"
+  },
+  {
+    "name": "TvSearch",
+    "packageName": "@todovue/tv-search",
+    "slug": "search",
+    "description": "Find items by keyword and select a matching result.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766880129/ui.todovue.blog_search__haqusw.png",
+    "source": "https://github.com/TODOvue/tv-search",
+    "styles": true,
+    "demo": true,
+    "category": "Actions"
+  },
+  {
+    "name": "TvSettings",
+    "packageName": "@todovue/tv-settings",
+    "slug": "settings",
+    "description": "Group preferences and controls in a settings panel.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766887052/ui.todovue.blog_settings__d5ykx2.png",
+    "source": "https://github.com/TODOvue/tv-settings",
+    "styles": true,
+    "demo": true,
+    "category": "Actions"
+  },
+  {
+    "name": "TvSidebar",
+    "packageName": "@todovue/tv-sidebar",
+    "slug": "sidebar",
+    "description": "Organize links and search in a collapsible side panel.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766883220/ui.todovue.blog_sidebar__npahft.png",
+    "source": "https://github.com/TODOvue/tv-sidebar",
+    "styles": true,
+    "demo": true,
+    "category": "Layout"
+  },
+  {
+    "name": "TvThemeButton",
+    "packageName": "@todovue/tv-theme-button",
+    "slug": "themebutton",
+    "description": "Switch between light and dark themes with one control.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766201810/ui.todovue.blog_themebutton__btiwrk.png",
+    "source": "https://github.com/TODOvue/tv-theme-button",
+    "styles": true,
+    "demo": true,
+    "category": "Actions"
+  },
+  {
+    "name": "TvToc",
+    "packageName": "@todovue/tv-toc",
+    "slug": "toc",
+    "description": "Turn article headings into a linked table of contents.",
+    "image": "https://res.cloudinary.com/denj4fg7f/image/upload/v1766889132/ui.todovue.blog_toc__h2blfj.png",
+    "source": "https://github.com/TODOvue/tv-toc",
+    "styles": true,
+    "demo": true,
+    "category": "Navigation"
+  }
+]

@@ -9,8 +9,10 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-demo
 dist-ssr
 *.local
+/PLAN-TV-UI.md
 
 # Editor directories and files
 .vscode/*

@@ -29,13 +29,196 @@
   ],
   "exports": {
     ".": {
+      "types": "./dist/tv-ui.d.ts",
       "import": "./dist/tv-ui.es.js",
-      "require": "./dist/tv-ui.cjs.js"
+      "require": "./dist/tv-ui.cjs"
     },
-    "./style.css": "./dist/tv-ui.css",
-    "./nuxt": "./nuxt.js"
+    "./style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/tv-ui.css"
+    },
+    "./nuxt": {
+      "types": "./dist/nuxt.d.ts",
+      "default": "./nuxt.js"
+    },
+    "./alert": {
+      "types": "./dist/alert/index.d.ts",
+      "import": "./dist/alert/index.js",
+      "require": "./dist/alert/index.cjs"
+    },
+    "./alert/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/alert/style.css"
+    },
+    "./article": {
+      "types": "./dist/article/index.d.ts",
+      "import": "./dist/article/index.js",
+      "require": "./dist/article/index.cjs"
+    },
+    "./article/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/article/style.css"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/breadcrumbs/index.d.ts",
+      "import": "./dist/breadcrumbs/index.js",
+      "require": "./dist/breadcrumbs/index.cjs"
+    },
+    "./breadcrumbs/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/breadcrumbs/style.css"
+    },
+    "./button": {
+      "types": "./dist/button/index.d.ts",
+      "import": "./dist/button/index.js",
+      "require": "./dist/button/index.cjs"
+    },
+    "./button/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/button/style.css"
+    },
+    "./card": {
+      "types": "./dist/card/index.d.ts",
+      "import": "./dist/card/index.js",
+      "require": "./dist/card/index.cjs"
+    },
+    "./card/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/card/style.css"
+    },
+    "./demo": {
+      "types": "./dist/demo/index.d.ts",
+      "import": "./dist/demo/index.js",
+      "require": "./dist/demo/index.cjs"
+    },
+    "./demo/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/demo/style.css"
+    },
+    "./footer": {
+      "types": "./dist/footer/index.d.ts",
+      "import": "./dist/footer/index.js",
+      "require": "./dist/footer/index.cjs"
+    },
+    "./footer/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/footer/style.css"
+    },
+    "./hero": {
+      "types": "./dist/hero/index.d.ts",
+      "import": "./dist/hero/index.js",
+      "require": "./dist/hero/index.cjs"
+    },
+    "./hero/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/hero/style.css"
+    },
+    "./label": {
+      "types": "./dist/label/index.d.ts",
+      "import": "./dist/label/index.js",
+      "require": "./dist/label/index.cjs"
+    },
+    "./label/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/label/style.css"
+    },
+    "./menu": {
+      "types": "./dist/menu/index.d.ts",
+      "import": "./dist/menu/index.js",
+      "require": "./dist/menu/index.cjs"
+    },
+    "./menu/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/menu/style.css"
+    },
+    "./modal": {
+      "types": "./dist/modal/index.d.ts",
+      "import": "./dist/modal/index.js",
+      "require": "./dist/modal/index.cjs"
+    },
+    "./modal/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/modal/style.css"
+    },
+    "./pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "import": "./dist/pagination/index.js",
+      "require": "./dist/pagination/index.cjs"
+    },
+    "./pagination/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/pagination/style.css"
+    },
+    "./progress-bar": {
+      "types": "./dist/progress-bar/index.d.ts",
+      "import": "./dist/progress-bar/index.js",
+      "require": "./dist/progress-bar/index.cjs"
+    },
+    "./progress-bar/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/progress-bar/style.css"
+    },
+    "./relative-time": {
+      "types": "./dist/relative-time/index.d.ts",
+      "import": "./dist/relative-time/index.js",
+      "require": "./dist/relative-time/index.cjs"
+    },
+    "./scroll-top": {
+      "types": "./dist/scroll-top/index.d.ts",
+      "import": "./dist/scroll-top/index.js",
+      "require": "./dist/scroll-top/index.cjs"
+    },
+    "./scroll-top/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/scroll-top/style.css"
+    },
+    "./search": {
+      "types": "./dist/search/index.d.ts",
+      "import": "./dist/search/index.js",
+      "require": "./dist/search/index.cjs"
+    },
+    "./search/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/search/style.css"
+    },
+    "./settings": {
+      "types": "./dist/settings/index.d.ts",
+      "import": "./dist/settings/index.js",
+      "require": "./dist/settings/index.cjs"
+    },
+    "./settings/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/settings/style.css"
+    },
+    "./sidebar": {
+      "types": "./dist/sidebar/index.d.ts",
+      "import": "./dist/sidebar/index.js",
+      "require": "./dist/sidebar/index.cjs"
+    },
+    "./sidebar/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/sidebar/style.css"
+    },
+    "./theme-button": {
+      "types": "./dist/theme-button/index.d.ts",
+      "import": "./dist/theme-button/index.js",
+      "require": "./dist/theme-button/index.cjs"
+    },
+    "./theme-button/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/theme-button/style.css"
+    },
+    "./toc": {
+      "types": "./dist/toc/index.d.ts",
+      "import": "./dist/toc/index.js",
+      "require": "./dist/toc/index.cjs"
+    },
+    "./toc/style.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/toc/style.css"
+    }
   },
-  "main": "dist/tv-ui.cjs.js",
+  "main": "dist/tv-ui.cjs",
   "module": "dist/tv-ui.es.js",
   "types": "dist/tv-ui.d.ts",
   "files": [
@@ -48,47 +231,69 @@
     "node": ">=20.19.0"
   },
   "sideEffects": [
-    "*.css",
-    "*.scss",
-    "dist/*.css"
+    "**/*.css"
   ],
   "scripts": {
-    "dev": "node scripts/copy-assets.js && vite",
-    "build": "vite build",
-    "build:demo": "VITE_BUILD_TARGET=demo vite build"
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "test": "pnpm run lint && pnpm run components:validate && pnpm run test:release && pnpm run test:components && pnpm run build && pnpm run test:plugin",
+    "test:release": "node --test tests/release.test.js",
+    "test:consumers": "node scripts/test-consumers.js",
+    "verify": "pnpm run test && pnpm run build:demo && pnpm run test:consumers",
+    "dev": "node scripts/components.js sync && vite",
+    "test:plugin": "node --test tests/plugin.test.js && tsc --ignoreConfig --noEmit --strict --noUncheckedSideEffectImports --module esnext --moduleResolution bundler --target esnext tests/consumer.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/components.js sync --library && tsc --noEmit && vite build --mode library && node scripts/distribute.js",
+    "build:demo": "node scripts/components.js sync && vite build --mode demo",
+    "components:check": "node scripts/components.js check",
+    "components:add": "node scripts/components.js add",
+    "components:update": "node scripts/components.js update",
+    "components:sync": "node scripts/components.js sync",
+    "components:validate": "node scripts/components.js validate",
+    "test:components": "node --test tests/components.test.js"
   },
   "peerDependencies": {
     "vue": "^3.5.27"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.4",
-    "sass": "^1.97.2",
-    "vite": "^7.3.1",
-    "vite-plugin-dts": "^4.5.4"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "sass": "^1.109.0",
+    "semver": "7.7.4",
+    "vite": "^7.3.8",
+    "vite-plugin-dts": "^4.5.4",
+    "typescript": "6.0.3",
+    "vue-router": "^5.7.1",
+    "postcss": "8.5.34",
+    "eslint": "^10.0.0",
+    "eslint-plugin-vue": "^10.0.0",
+    "@eslint/js": "10.0.1",
+    "@typescript-eslint/parser": "^8.0.0",
+    "prettier": "3.10.2"
   },
   "dependencies": {
-    "@todovue/tv-alert": "^1.2.1",
-    "@todovue/tv-article": "^1.3.6",
-    "@todovue/tv-breadcrumbs": "^1.1.4",
-    "@todovue/tv-button": "^1.2.6",
-    "@todovue/tv-card": "^1.1.4",
-    "@todovue/tv-demo": "^1.4.11",
-    "@todovue/tv-footer": "^1.1.3",
-    "@todovue/tv-hero": "^1.2.1",
-    "@todovue/tv-label": "^1.2.4",
-    "@todovue/tv-menu": "^1.1.5",
-    "@todovue/tv-modal": "^1.2.1",
-    "@todovue/tv-pagination": "^1.1.4",
-    "@todovue/tv-progress-bar": "^1.1.2",
-    "@todovue/tv-relative-time": "^1.3.1",
-    "@todovue/tv-scroll-top": "^1.0.4",
-    "@todovue/tv-search": "^1.2.1",
-    "@todovue/tv-settings": "^1.0.4",
-    "@todovue/tv-sidebar": "^2.2.2",
-    "@todovue/tv-theme-button": "^1.2.1",
-    "@todovue/tv-toc": "^1.2.0",
-    "highlight.js": "^11.11.1",
-    "markdown-it": "^13.0.2",
-    "vue-router": "^4.6.4"
-  }
+    "@todovue/tv-alert": "1.2.1",
+    "@todovue/tv-article": "1.3.6",
+    "@todovue/tv-breadcrumbs": "1.1.4",
+    "@todovue/tv-button": "1.2.6",
+    "@todovue/tv-card": "1.1.4",
+    "@todovue/tv-demo": "1.5.0",
+    "@todovue/tv-footer": "1.1.3",
+    "@todovue/tv-hero": "1.2.1",
+    "@todovue/tv-label": "1.2.4",
+    "@todovue/tv-menu": "1.1.5",
+    "@todovue/tv-modal": "1.2.1",
+    "@todovue/tv-pagination": "1.1.4",
+    "@todovue/tv-progress-bar": "1.1.2",
+    "@todovue/tv-relative-time": "1.3.1",
+    "@todovue/tv-scroll-top": "1.0.4",
+    "@todovue/tv-search": "1.2.1",
+    "@todovue/tv-settings": "1.0.4",
+    "@todovue/tv-sidebar": "2.2.2",
+    "@todovue/tv-theme-button": "1.2.1",
+    "@todovue/tv-toc": "1.2.0",
+    "highlight.js": "^11.12.0",
+    "markdown-it": "15.0.3"
+  },
+  "packageManager": "pnpm@12.29.0"
 }
